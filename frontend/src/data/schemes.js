@@ -1,0 +1,153 @@
+export const schemes = [
+  {
+    id: 'post-matric-scholarship',
+    name: 'Post-Matric Scholarship',
+    category: 'Education',
+    level: 'Central / State',
+    description:
+      'Financial assistance for eligible students pursuing education after Class 10.',
+    benefit:
+      'Scholarship assistance may include maintenance allowance and approved educational fees.',
+    audience: ['Student'],
+    minEducation: 'Class 10',
+    maxIncome: 250000,
+    categories: ['SC', 'ST', 'OBC'],
+    documents: [
+      'Aadhaar or accepted identity proof',
+      'Income certificate',
+      'Caste certificate, where applicable',
+      'Previous examination marksheet',
+      'Bank account details',
+      'Admission proof',
+    ],
+    deadline: null,
+    officialUrl: 'https://scholarships.gov.in/',
+    sourceName: 'National Scholarship Portal',
+    sourceUrl: 'https://scholarships.gov.in/',
+    rules: [
+      'Applicant must be studying in a recognised post-matric course.',
+      'Category and income conditions depend on the applicable scheme component.',
+      'The institution and course must satisfy the scheme guidelines.',
+    ],
+    sample: true,
+  },
+  {
+    id: 'pm-kisan',
+    name: 'PM-KISAN Samman Nidhi',
+    category: 'Agriculture',
+    level: 'Central',
+    description:
+      'Income support scheme for eligible landholding farmer families.',
+    benefit:
+      'Eligible farmer families may receive ₹6,000 per year in instalments, subject to scheme rules.',
+    audience: ['Farmer'],
+    maxIncome: null,
+    categories: ['All'],
+    documents: [
+      'Identity proof',
+      'Landholding records',
+      'Bank account details',
+      'Mobile number',
+    ],
+    deadline: null,
+    officialUrl: 'https://pmkisan.gov.in/',
+    sourceName: 'PM-KISAN official portal',
+    sourceUrl: 'https://pmkisan.gov.in/',
+    rules: [
+      'Applicant must meet the landholding farmer-family definition.',
+      'Certain institutional landholders and specified higher-income or office-holder categories are excluded.',
+      'Land records and identity verification are required.',
+    ],
+    sample: true,
+  },
+  {
+    id: 'ayushman-bharat',
+    name: 'Ayushman Bharat PM-JAY',
+    category: 'Healthcare',
+    level: 'Central',
+    description:
+      'Health cover for eligible families under the applicable beneficiary identification rules.',
+    benefit:
+      'Eligible beneficiaries can access cashless hospitalisation cover under PM-JAY provisions.',
+    audience: ['Family'],
+    maxIncome: null,
+    categories: ['All'],
+    documents: [
+      'Identity proof',
+      'Beneficiary identification details',
+      'Any additional documents requested by the empanelled hospital',
+    ],
+    deadline: null,
+    officialUrl: 'https://pmjay.gov.in/',
+    sourceName: 'Ayushman Bharat PM-JAY',
+    sourceUrl: 'https://pmjay.gov.in/',
+    rules: [
+      'Eligibility is based on the applicable beneficiary database and current government rules.',
+      'A household income entry alone does not establish eligibility.',
+      'Beneficiary status must be verified through an authorised channel.',
+    ],
+    sample: true,
+  },
+  {
+    id: 'pmay-urban',
+    name: 'Pradhan Mantri Awas Yojana – Urban',
+    category: 'Housing',
+    level: 'Central',
+    description:
+      'Housing assistance for eligible urban households under applicable PMAY-U components.',
+    benefit:
+      'Assistance depends on the scheme component, household circumstances and current guidelines.',
+    audience: ['Family'],
+    maxIncome: null,
+    categories: ['All'],
+    documents: [
+      'Identity proof',
+      'Address proof',
+      'Income documentation',
+      'Household details',
+      'Property or land documents, where applicable',
+    ],
+    deadline: null,
+    officialUrl: 'https://pmay-urban.gov.in/',
+    sourceName: 'PMAY Urban official portal',
+    sourceUrl: 'https://pmay-urban.gov.in/',
+    rules: [
+      'Eligibility depends on the applicable PMAY-U component.',
+      'Household income bands and ownership conditions vary by component.',
+      'The applicant must satisfy the current official guidelines.',
+    ],
+    sample: true,
+  },
+  {
+    id: 'nsp-merit-scholarship',
+    name: 'Merit-based Scholarships',
+    category: 'Scholarship',
+    level: 'Central / State',
+    description:
+      'A discovery category for merit-based scholarships listed on official portals.',
+    benefit:
+      'Award amount, academic criteria and income limits vary by individual scholarship.',
+    audience: ['Student'],
+    minEducation: 'Class 10',
+    maxIncome: null,
+    categories: ['All'],
+    documents: [
+      'Previous examination marksheet',
+      'Admission proof',
+      'Identity proof',
+      'Bank account details',
+      'Income certificate if required',
+    ],
+    deadline: null,
+    officialUrl: 'https://scholarships.gov.in/',
+    sourceName: 'National Scholarship Portal',
+    sourceUrl: 'https://scholarships.gov.in/',
+    rules: [
+      'Each scholarship has its own academic and financial criteria.',
+      'The student must verify the specific scholarship notification.',
+    ],
+    sample: true,
+    
+  },
+  
+]
