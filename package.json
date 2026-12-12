@@ -10,7 +10,9 @@
     "start": "npm run start --prefix server"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "playwright": "^1.66.0",
+    "xlsx": "^0.18.5"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

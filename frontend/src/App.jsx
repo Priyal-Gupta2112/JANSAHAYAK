@@ -45,20 +45,29 @@ function readStoredApplications() {
 }
 
 export default function App() {
-  // Always show language selection when the website is opened.
-  // The previously selected language remains preselected.
-  const [screen, setScreen] = useState('language')
+  // Remember the selected language so refresh opens the dashboard.
+  const [screen, setScreen] = useState(() =>
+    localStorage.getItem('jansahayak-language') ? 'home' : 'language'
+  )
 
   const [selectedLanguage, setSelectedLanguage] = useState(() => {
     const saved = localStorage.getItem('jansahayak-language')
     return saved || 'en'
   })
 
-  const [activePage, setActivePage] = useState('home')
+  const [activePage, setActivePage] = useState(() =>
+    localStorage.getItem('jansahayak-active-page') || 'home'
+  )
   const [showProfile, setShowProfile] = useState(false)
 
   const [profile, setProfile] = useState(readStoredProfile)
   const [applications, setApplications] = useState(readStoredApplications)
+
+  useEffect(() => {
+    if (screen === 'home') {
+      localStorage.setItem('jansahayak-active-page', activePage)
+    }
+  }, [activePage, screen])
 
   function handleLanguageContinue(language) {
     const languageToSave = language || selectedLanguage
@@ -66,13 +75,17 @@ export default function App() {
     setSelectedLanguage(languageToSave)
     localStorage.setItem('jansahayak-language', languageToSave)
 
-    setScreen('home')
     setActivePage('home')
+    localStorage.setItem('jansahayak-active-page', 'home')
+    setScreen('home')
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }
 
   function handleChangeLanguage() {
     setScreen('language')
     setActivePage('home')
+    localStorage.setItem('jansahayak-active-page', 'home')
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }
 
   function handleSaveProfile(updatedProfile) {

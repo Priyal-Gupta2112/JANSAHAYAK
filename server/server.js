@@ -13,7 +13,18 @@ const PORT = process.env.PORT || 3001
 app.use(cors())
 app.use(express.json({ limit: '1mb' }))
 
-// Health check
+// Health checks
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    message: 'JANSAHAYAK API is live',
+  })
+})
+
+app.get('/health', (_req, res) => {
+  res.json({ status: 'ok' })
+})
+
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
@@ -44,15 +55,14 @@ app.get('/api/schemes/search', async (req, res) => {
 
     return res.status(500).json({
       success: false,
-      message: error.message || 'Unable to search schemes.',
+      message: 'Unable to search schemes.',
     })
   }
 })
 
-// Streaming AI assistant
+// JANSAHAYAK AI assistant
 app.post('/api/assistant/chat', async (req, res) => {
   try {
-    // Set Server-Sent Events headers
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8')
     res.setHeader('Cache-Control', 'no-cache, no-transform')
     res.setHeader('Connection', 'keep-alive')
@@ -63,18 +73,9 @@ app.post('/api/assistant/chat', async (req, res) => {
     const result = await askJansahayak({
       ...(req.body || {}),
 
-      // Send every generated text chunk to the browser
       onChunk: (chunk) => {
-        onChunk: (chunk) => {
-  console.log('GEMINI CHUNK RECEIVED:', chunk)
+        if (res.writableEnded || res.destroyed) return
 
-  res.write(
-    `data: ${JSON.stringify({
-      type: 'chunk',
-      text: chunk,
-    })}\n\n`
-  )
-},
         res.write(
           `data: ${JSON.stringify({
             type: 'chunk',
@@ -84,31 +85,38 @@ app.post('/api/assistant/chat', async (req, res) => {
       },
     })
 
-    // Tell the browser generation is complete
-    res.write(
-      `data: ${JSON.stringify({
-        type: 'done',
-        model: result.model,
-      })}\n\n`
-    )
-
-    res.end()
-  } catch (error) {
-    console.error('JANSAHAYAK AI error:', error.message)
-
-    if (res.headersSent) {
+    if (!res.writableEnded && !res.destroyed) {
       res.write(
         `data: ${JSON.stringify({
-          type: 'error',
-          message: error.message || 'The AI assistant is temporarily unavailable.',
+          type: 'done',
+          model: result.model,
         })}\n\n`
       )
 
       res.end()
+    }
+  } catch (error) {
+    console.error('JANSAHAYAK AI error:', error.message)
+
+    if (res.headersSent) {
+      if (!res.writableEnded && !res.destroyed) {
+        res.write(
+          `data: ${JSON.stringify({
+            type: 'error',
+            message:
+              error.message ||
+              'The AI assistant is temporarily unavailable.',
+          })}\n\n`
+        )
+
+        res.end()
+      }
     } else {
       res.status(error.status || 502).json({
         success: false,
-        message: error.message || 'The AI assistant is temporarily unavailable.',
+        message:
+          error.message ||
+          'The AI assistant is temporarily unavailable.',
       })
     }
   }

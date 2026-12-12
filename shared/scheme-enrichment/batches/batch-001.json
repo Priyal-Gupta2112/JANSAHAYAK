@@ -1,0 +1,122 @@
+[
+  {
+    "id": "JS-CG-0001",
+    "name": "Right To Information Fellowship",
+    "ministry": "Ministry Of Personnel, Public Grievances And Pensions",
+    "department": "Department of Personnel and Training",
+    "category": "Scholarship",
+    "description": "Under this scheme, DOPT proposes to offer four short-term fellowships to researchers from the field of media / Civil Society professionals / RTI Trainers to conduct field-based research on themes relating to RTI. It is hoped that the research output will enhance their understanding of the RTI Act.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/rtif",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  },
+  {
+    "id": "JS-CG-0002",
+    "name": "Market Development Assistance",
+    "ministry": "Ministry Of Chemicals And Fertilizers",
+    "department": "Department Of Fertilizers",
+    "category": "Agriculture and Farmers Welfare",
+    "description": "The scheme aims to promote organic fertilizers produced at Bio-Gas and Compressed Bio-Gas plants under the Galvanizing Organic Bio-Agro Resources Dhan initiative. It provides Market Development Assistance of ₹1,500/- per Metric Tonne to manufacturing and marketing entities of organic fertilizers.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/mda-fert",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  },
+  {
+    "id": "JS-CG-0003",
+    "name": "Indira Gandhi National Disability Pension Scheme",
+    "ministry": "Ministry Of Rural Development",
+    "department": "Department of Rural Development",
+    "category": "Pension and Social Security",
+    "description": "The scheme aims to provide social security pensions to divyangjans aged 18 and above who belong to a poor family (BPL) in society.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/igndps",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  },
+  {
+    "id": "JS-CG-0004",
+    "name": "Pradhan Mantri Virasat ka Samvardhan",
+    "ministry": "Ministry Of Minority Affairs",
+    "department": null,
+    "category": "Education and Learning",
+    "description": "PM VIKAS is a Central sector scheme that focuses on socio-economic empowerment of six notified minorities in the country through skilling & training, women leadership & empowerment and education. The scheme integrates erstwhile skilling & education schemes of the Ministry of Minority Affairs.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/pm-vikas",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  },
+  {
+    "id": "JS-CG-0005",
+    "name": "Financial Assistance for Tagore Cultural Complexes (TCC)",
+    "ministry": "Ministry Of Culture",
+    "department": null,
+    "category": "Transport and Infrastructure",
+    "description": "This scheme promotes cultural activities across states and fosters unity while providing opportunities for creative expression and learning, especially for the youth.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/faftcc",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  },
+  {
+    "id": "JS-CG-0006",
+    "name": "National Savings Time Deposit (TD)",
+    "ministry": "Ministry Of Communication",
+    "department": null,
+    "category": "Financial Inclusion",
+    "description": "The objective of the National Savings Time Deposit (TD) scheme is to promote safe and fixed-term savings by offering assured returns, encouraging individuals to invest regularly with flexible deposit amounts and no upper limit.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/nstdtd",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  },
+  {
+    "id": "JS-CG-0007",
+    "name": "Post Graduate Indira Gandhi Scholarship For Single Girl Child",
+    "ministry": "Ministry of Education",
+    "department": "Department Of Higher Education",
+    "category": "Scholarship",
+    "description": "A scholarship scheme by the University Grants Commission for Girl students who are admitted in the first year of PG courses in any designated university or a postgraduate college, and happen to be the only girl child in the family. The amount of fellowship is ₹ 36,200/- per annum.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/pg-igssgc",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  },
+  {
+    "id": "JS-CG-0008",
+    "name": "Scheme For Grant Of Rewards To The Children Of Salt Labourers",
+    "ministry": "Ministry Of Commerce And Industry",
+    "department": "Department For Promotion Of Industry And Internal Trade",
+    "category": "Education and Learning",
+    "description": "The scheme “Scheme for Grant of Rewards to the Children of Salt Labourers” was launched by Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry in the year 1985.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/sgrcsl",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  },
+  {
+    "id": "JS-CG-0009",
+    "name": "Coffee Development Programme in North Eastern Region: Expansion of Coffee",
+    "ministry": "Ministry Of Commerce And Industry",
+    "department": "Department Of Commerce",
+    "category": "Agriculture and Farmers Welfare",
+    "description": "The scheme \"Coffee Development Programme in North Eastern Region: Expansion of Coffee\" by the Coffee Board, Department of Commerce, Ministry of Commerce and Industry, aims to facilitate afforestation in the Jhum lands and help settle the tribals on a permanent footing.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/cdpnerec",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  },
+  {
+    "id": "JS-CG-0010",
+    "name": "Padma Awards",
+    "ministry": "Ministry Of Home Affairs",
+    "department": "Ministry of Home Affairs",
+    "category": "Employment and Skill Development",
+    "description": "The scheme aims to recognize distinguished and exceptional achievements across various fields of public service and national importance.",
+    "mySchemeUrl": "https://www.myscheme.gov.in/schemes/pa",
+    "ministryUrl": null,
+    "applicationUrl": null,
+    "nationalPortalUrl": null
+  }
+]

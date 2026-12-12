@@ -17,6 +17,8 @@ import {
 } from 'lucide-react'
 
 import { schemes as importedSchemes } from '../data/schemes'
+import { schemeDirectory } from '../data/schemeDirectory'
+
 import {
   checkEligibility,
   findMatchingSchemes,
@@ -139,41 +141,70 @@ function SchemeCard({ scheme, profile, onTrack }) {
 // ----------------------------------------------------
 
 
+
 function SchemesPage({ profile, onTrack }) {
   const [query, setQuery] = useState('')
+  const [selectedScheme, setSelectedScheme] = useState(null)
   const [category, setCategory] = useState('All')
+  const [ministry, setMinistry] = useState('All')
+  const [visibleCount, setVisibleCount] = useState(24)
   const [apiStatus, setApiStatus] = useState('idle')
   const [apiMessage, setApiMessage] = useState('')
 
   const categories = useMemo(() => {
-    const availableCategories = schemes
-      .map((scheme) => scheme?.category)
+    const values = schemeDirectory
+      .map((scheme) => scheme.primaryCategory)
       .filter(Boolean)
 
-    return ['All', ...new Set(availableCategories)]
+    return ['All', ...new Set(values)].sort((a, b) =>
+      a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b)
+    )
+  }, [])
+
+  const ministries = useMemo(() => {
+    const values = schemeDirectory
+      .map((scheme) => scheme.ministry)
+      .filter(Boolean)
+
+    return ['All', ...new Set(values)].sort((a, b) =>
+      a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b)
+    )
   }, [])
 
   const matches = useMemo(() => {
-    const found = findMatchingSchemes(schemes, profile || {})
+    const search = query.trim().toLowerCase()
 
-    return (Array.isArray(found) ? found : []).filter((item) => {
-      const scheme = item?.scheme
-      if (!scheme) return false
-
+    return schemeDirectory.filter((scheme) => {
       const searchText = [
-        scheme.name || '',
-        scheme.description || '',
-        scheme.category || '',
-        scheme.benefit || '',
-      ].join(' ').toLowerCase()
+        scheme.name,
+        scheme.alternativeName,
+        scheme.ministry,
+        scheme.department,
+        scheme.primaryCategory,
+        scheme.secondaryCategory,
+        scheme.description,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
 
-      const textMatch = searchText.includes(query.toLowerCase().trim())
+      const textMatch = !search || searchText.includes(search)
+
       const categoryMatch =
-        category === 'All' || scheme.category === category
+        category === 'All' ||
+        scheme.primaryCategory === category
 
-      return textMatch && categoryMatch
+      const ministryMatch =
+        ministry === 'All' ||
+        scheme.ministry === ministry
+
+      return textMatch && categoryMatch && ministryMatch
     })
-  }, [profile, query, category])
+  }, [query, category, ministry])
+
+  useEffect(() => {
+    setVisibleCount(24)
+  }, [query, category, ministry])
 
   useEffect(() => {
     const search = query.trim()
@@ -204,16 +235,16 @@ function SchemesPage({ profile, onTrack }) {
           throw new Error(`API returned status ${response.status}`)
         }
 
-        const responseText = await response.text()
-const data = JSON.parse(responseText)
+        const data = await response.json()
 
         if (data.success) {
           setApiStatus('success')
           setApiMessage(
             data.results?.length
               ? `${data.results.length} results received from the API.`
-              : data.message || data.source?.message ||
-                'API connected, but no government results are available yet.'
+              : data.message ||
+                data.source?.message ||
+                'API connected, but no additional results are available.'
           )
         } else {
           setApiStatus('error')
@@ -224,7 +255,7 @@ const data = JSON.parse(responseText)
 
         setApiStatus('error')
         setApiMessage(
-          'Could not connect to the government scheme API. Local schemes are still available.'
+          'Could not connect to the government scheme API. Local catalogue results are still available.'
         )
       }
     }
@@ -237,6 +268,8 @@ const data = JSON.parse(responseText)
     }
   }, [query])
 
+  const visibleSchemes = matches.slice(0, visibleCount)
+
   return (
     <section className="services-section feature-page">
       <div className="services-heading">
@@ -244,31 +277,65 @@ const data = JSON.parse(responseText)
           <span className="section-kicker">SCHEME INTELLIGENCE</span>
           <h2>Find benefits that matter<span>.</span></h2>
           <p>
-            Explore schemes and see how your profile may match
-            their listed conditions.
+            Explore central government schemes by name, ministry and category.
+            Check the official source for current eligibility and application details.
           </p>
         </div>
       </div>
 
-      <div className="feature-toolbar">
-        <label className="search-box">
-          <Search size={19} />
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search schemes, benefits or categories"
-          />
-        </label>
+    <div className="scheme-directory-info">
+  <strong>{schemeDirectory.length} Government Schemes</strong>
+  <span>
+    Browse the directory. Eligibility and application availability
+    must be verified from official sources.
+  </span>
+</div>
 
-        <select
-          value={category}
-          onChange={(event) => setCategory(event.target.value)}
-        >
-          {categories.map((item) => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-        </select>
-      </div>
+      
+<div className="feature-toolbar">
+  <div className="scheme-search-field">
+    <label>Search Schemes</label>
+    <label className="search-box">
+      <Search size={19} />
+      <input
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Enter scheme name, ministry or keyword..."
+      />
+    </label>
+  </div>
+
+  <div className="scheme-filter-field">
+    <label htmlFor="scheme-category-filter">Filter by Category</label>
+    <select
+      id="scheme-category-filter"
+      value={category}
+      onChange={(event) => setCategory(event.target.value)}
+    >
+      {categories.map((item) => (
+        <option key={item} value={item}>
+          {item === 'All' ? 'All Categories' : item}
+        </option>
+      ))}
+    </select>
+  </div>
+
+  <div className="scheme-filter-field">
+    <label htmlFor="scheme-ministry-filter">Filter by Ministry</label>
+    <select
+      id="scheme-ministry-filter"
+      value={ministry}
+      onChange={(event) => setMinistry(event.target.value)}
+    >
+      {ministries.map((item) => (
+        <option key={item} value={item}>
+          {item === 'All' ? 'All Ministries' : item}
+        </option>
+      ))}
+    </select>
+  </div>
+</div>
+
 
       {query.trim() && (
         <div className="privacy-note">
@@ -278,23 +345,157 @@ const data = JSON.parse(responseText)
         </div>
       )}
 
+      <p className="privacy-note">
+        Showing {visibleSchemes.length} of {matches.length} matching schemes.
+      </p>
+
       <div className="service-grid">
-        {matches.map((item, index) => (
-          <SchemeCard
-            key={item.scheme.id || index}
-            scheme={item.scheme}
-            profile={profile}
-            onTrack={onTrack}
-          />
+        {visibleSchemes.map((scheme) => (
+          
+
+<article className="service-card scheme-result-card" key={scheme.id}>
+  <div className="scheme-card-top">
+    <span className="scheme-category">
+      {scheme.primaryCategory || 'General'}
+    </span>
+
+    <span className="scheme-verification">
+      {scheme.verificationStatus || 'Verification pending'}
+    </span>
+  </div>
+
+  <h3>{scheme.name}</h3>
+
+  <p className="scheme-ministry">
+    {scheme.ministry || 'Ministry not specified'}
+  </p>
+
+  <p className="scheme-summary">
+    {scheme.description || 'Scheme description not available.'}
+  </p>
+
+  <div className="scheme-card-footer">
+    <span>Central Government</span>
+
+    <button
+      type="button"
+      onClick={() => setSelectedScheme(scheme)}
+    >
+      View Details <ArrowUpRight size={15} />
+    </button>
+  </div>
+</article>
+
+
         ))}
       </div>
 
       {matches.length === 0 && (
-        <p>No schemes match your local catalogue search.</p>
+        <p>No schemes match your search. Try another keyword or filter.</p>
       )}
+
+      {visibleCount < matches.length && (
+        <div className="scheme-actions">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((count) => count + 24)}
+          >
+            Load more schemes
+          </button>
+        </div>
+      )}
+
+{selectedScheme && (
+  <div className="scheme-detail-overlay" onClick={() => setSelectedScheme(null)}>
+    <div
+      className="scheme-detail-modal"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <button
+        type="button"
+        className="scheme-detail-close"
+        onClick={() => setSelectedScheme(null)}
+        aria-label="Close details"
+      >
+        ×
+      </button>
+
+      <span className="scheme-category">
+        {selectedScheme.primaryCategory || 'General'}
+      </span>
+
+      <h2>{selectedScheme.name}</h2>
+
+      <p>{selectedScheme.description || 'Description not available.'}</p>
+
+      
+<div className="scheme-detail-info">
+  <p>
+    <strong>Ministry:</strong>{' '}
+    {selectedScheme.ministry || 'Not specified'}
+  </p>
+
+  {selectedScheme.department && (
+    <p>
+      <strong>Department:</strong> {selectedScheme.department}
+    </p>
+  )}
+
+  {selectedScheme.schemeType &&
+    !selectedScheme.schemeType.toLowerCase().includes('requires verification') && (
+      <p>
+        <strong>Scheme type:</strong> {selectedScheme.schemeType}
+      </p>
+    )}
+
+  <p>
+    <strong>Verification:</strong>{' '}
+    {selectedScheme.verificationStatus || 'Pending'}
+  </p>
+
+  <p>
+    <strong>Operational status:</strong>{' '}
+    {selectedScheme.operationalStatus || 'Not verified'}
+  </p>
+
+  {selectedScheme.lastVerifiedDate && (
+    <p>
+      <strong>Last verified:</strong> {selectedScheme.lastVerifiedDate}
+    </p>
+  )}
+</div>
+
+
+      {selectedScheme.mySchemeUrl && (
+        <a href={selectedScheme.mySchemeUrl} target="_blank" rel="noreferrer">
+          View on myScheme
+        </a>
+      )}
+      {selectedScheme.nationalPortalUrl && (
+  <a href={selectedScheme.nationalPortalUrl} target="_blank" rel="noreferrer">
+    National Portal
+  </a>
+)}
+
+      {selectedScheme.ministryUrl && (
+        <a href={selectedScheme.ministryUrl} target="_blank" rel="noreferrer">
+          Visit Ministry Website
+        </a>
+      )}
+
+      {selectedScheme.applicationUrl && (
+        <a href={selectedScheme.applicationUrl} target="_blank" rel="noreferrer">
+          Official Application Portal
+        </a>
+      )}
+    </div>
+  </div>
+)}
+
     </section>
   )
 }
+
 
 
 // ----------------------------------------------------
@@ -2619,6 +2820,9 @@ function HumanHelpPage() {
   })
 
   const [submitted, setSubmitted] = useState(false)
+  const [submittedRequestId, setSubmittedRequestId] = useState('')
+  const [trackingId, setTrackingId] = useState('')
+  const [trackingResult, setTrackingResult] = useState(null)
   const [speechLanguage, setSpeechLanguage] = useState('en-IN')
   const [listeningField, setListeningField] = useState(null)
   const [speechError, setSpeechError] = useState('')
@@ -2715,20 +2919,20 @@ function HumanHelpPage() {
     stopSpeech()
 
     const requests = readJSON('jansahayak-human-help', [])
-
-    requests.unshift({
+    const requestId = `JS-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`
+    const newRequest = {
       ...form,
-      id: `JS-HELP-${Date.now().toString().slice(-7)}`,
+      id: requestId,
       createdAt: new Date().toISOString(),
-      status: 'Saved locally – not sent',
-    })
+      status: 'Submitted locally - awaiting review',
+    }
 
-    localStorage.setItem(
-      'jansahayak-human-help',
-      JSON.stringify(requests)
-    )
+    requests.unshift(newRequest)
+    localStorage.setItem('jansahayak-human-help', JSON.stringify(requests))
 
-    recordActivity('Human assistance request saved')
+    setSubmittedRequestId(requestId)
+    setTrackingResult(newRequest)
+    recordActivity('Human assistance request saved locally')
     setSubmitted(true)
   }
 
@@ -2764,12 +2968,18 @@ function HumanHelpPage() {
         <div className="profile-card">
           <CheckCircle2 size={30} />
 
-          <h3>Request saved in this browser</h3>
+          <h3>Your request ID</h3>
 
+          <p className="request-reference-id"><strong>{submittedRequestId}</strong></p>
+          <p>Save this ID to check the request status on this device.</p>
           <p>
-            It has not been sent to a government office or human
-            support agent.
+            <strong>Status:</strong> Submitted locally - awaiting review.
+            This prototype stores requests in this browser; it does not send
+            them to a government office or human support team.
           </p>
+          <button type="button" onClick={() => navigator.clipboard?.writeText(submittedRequestId)}>
+            Copy request ID
+          </button>
 
           <button
             type="button"
@@ -2859,6 +3069,28 @@ function HumanHelpPage() {
           </button>
         </form>
       )}
+
+      <div className="profile-card request-tracking-card" style={{ marginTop: 24 }}>
+        <h3>Track an assistance request</h3>
+        <p>Enter the request ID you received. Tracking is available on the same browser where the request was submitted.</p>
+        <label className="profile-field">
+          <span>Request ID</span>
+          <input value={trackingId} onChange={(event) => { setTrackingId(event.target.value); setTrackingResult(null) }} placeholder="e.g. JS-123456789-ABCDE" />
+        </label>
+        <button type="button" onClick={() => {
+          const found = readJSON('jansahayak-human-help', []).find((item) => item.id.toLowerCase() === trackingId.trim().toLowerCase())
+          setTrackingResult(found || { notFound: true })
+        }}>Check status</button>
+        {trackingResult && (trackingResult.notFound ? (
+          <p role="status">No matching request was found in this browser.</p>
+        ) : (
+          <div role="status" style={{ marginTop: 12 }}>
+            <p><strong>Request ID:</strong> {trackingResult.id}</p>
+            <p><strong>Status:</strong> {trackingResult.status}</p>
+            <p><strong>Submitted:</strong> {new Date(trackingResult.createdAt).toLocaleString()}</p>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }
