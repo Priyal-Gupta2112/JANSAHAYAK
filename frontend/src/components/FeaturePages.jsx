@@ -988,25 +988,23 @@ function DocumentsPage() {
   }
 
   const guidance = {
-    'aadhaar or accepted identity proof': 'Use an accepted identity document listed in the scheme notification. For Aadhaar services, use the official UIDAI portal or an authorised Aadhaar Seva Kendra. Do not upload Aadhaar unless the scheme requires it.',
-    'income certificate': 'Usually issued by the state revenue department through its e-District / Aaple Sarkar / state service portal, or the competent Tehsildar / revenue authority. Exact issuing authority varies by state.',
-    'caste certificate, where applicable': 'Apply through your state revenue department, e-District portal or authorised citizen service centre. Check whether a validity certificate is separately required.',
-    'previous examination marksheet': 'Obtain it from your school, college, university or the relevant examination board portal.',
-    'bank account details': 'Use a bank passbook first page, cancelled cheque or another proof specifically accepted by the scheme. Avoid storing full account details unless necessary.',
-    'admission proof': 'Obtain an admission receipt, bonafide certificate or enrolment confirmation from your school, college or institution.',
-    'identity proof': 'Use an identity document accepted by the relevant scheme. Check the official notification for permitted alternatives.',
-    'landholding records': 'Obtain the relevant Record of Rights / 7-12 extract / land record from your state land records portal or revenue office.',
-    'bank account details': 'Use a bank passbook first page or another proof specifically accepted by the scheme. Avoid storing full account details unless necessary.',
-    'mobile number': 'Use the mobile number required for scheme registration and ensure it is accessible for official verification.',
-    'beneficiary identification details': 'Check beneficiary status through the official PM-JAY portal, helpline or an authorised Ayushman Mitra at an empanelled hospital.',
-    'any additional documents requested by the empanelled hospital': 'Ask the Ayushman Mitra or empanelled hospital for the exact documents required for the beneficiary and treatment.',
-    'address proof': 'Use a proof accepted by the applicable PMAY-U component and listed in its current official guidelines.',
-    'income documentation': 'Check the component-specific income proof requirements. The issuing authority may be the state revenue department or another authority named in the guidelines.',
-    'household details': 'Prepare the household member details and identity information requested in the official application.',
-    'property or land documents, where applicable': 'Obtain property or land records from the relevant municipal, registration or revenue authority, depending on the document requested.',
-    'income certificate if required': 'Obtain it from the state revenue department or competent local authority if the specific scholarship asks for it.',
-  }
-
+  'aadhaar or accepted identity proof': 'Use an accepted identity document listed in the scheme notification. For Aadhaar services, use the official UIDAI portal or an authorised Aadhaar Seva Kendra. Do not upload Aadhaar unless the scheme requires it.',
+  'income certificate': 'Usually issued by the state revenue department through its e-District / Aaple Sarkar / state service portal, or the competent Tehsildar / revenue authority. Exact issuing authority varies by state.',
+  'caste certificate, where applicable': 'Apply through your state revenue department, e-District portal or authorised citizen service centre. Check whether a validity certificate is separately required.',
+  'previous examination marksheet': 'Obtain it from your school, college, university or the relevant examination board portal.',
+  'bank account details': 'Use a bank passbook first page, cancelled cheque or another proof specifically accepted by the scheme. Avoid storing full account details unless necessary.',
+  'admission proof': 'Obtain an admission receipt, bonafide certificate or enrolment confirmation from your school, college or institution.',
+  'identity proof': 'Use an identity document accepted by the relevant scheme. Check the official notification for permitted alternatives.',
+  'landholding records': 'Obtain the relevant Record of Rights / 7-12 extract / land record from your state land records portal or revenue office.',
+  'mobile number': 'Use the mobile number required for scheme registration and ensure it is accessible for official verification.',
+  'beneficiary identification details': 'Check beneficiary status through the official PM-JAY portal, helpline or an authorised Ayushman Mitra at an empanelled hospital.',
+  'any additional documents requested by the empanelled hospital': 'Ask the Ayushman Mitra or empanelled hospital for the exact documents required for the beneficiary and treatment.',
+  'address proof': 'Use a proof accepted by the applicable PMAY-U component and listed in its current official guidelines.',
+  'income documentation': 'Check the component-specific income proof requirements. The issuing authority may be the state revenue department or another authority named in the guidelines.',
+  'household details': 'Prepare the household member details and identity information requested in the official application.',
+  'property or land documents, where applicable': 'Obtain property or land records from the relevant municipal, registration or revenue authority, depending on the document requested.',
+  'income certificate if required': 'Obtain it from the state revenue department or competent local authority if the specific scholarship asks for it.',
+}
   function getGuidance(document) {
     const key = normaliseDocumentName(document)
     return guidance[key] || 'Check the selected scheme’s official notification for the accepted format, issuing authority and whether this document is mandatory.'
